@@ -1,26 +1,73 @@
-# Quickstart
+# GBB Rates API Quickstart
 
-Welcome to the Scalar Docs Starter Kit — a template for deploying beautiful documentation from a GitHub repository. Every page is MDX by default: mix Markdown with JSX expressions (this page rendered in {new Date().getFullYear()}) and drop in components anywhere. Fork it, edit the files under `docs/content/`, and make it yours.
+## Start integrating hotel search and booking in minutes
 
-## Explore
+Welcome to the GBB Rates API — a unified hotel aggregation and booking API designed for speed, simplicity, and scalability.
 
-- [**Layouts:**](layouts/no-toc) hide the sidebar, move search, or build a fully custom landing page
-- [**Components:**](components/callout) Callout, Button, Tabs, and every other component you can drop into MDX
-- [**API References:**](api-references) add OpenAPI documents from a file, the Scalar Registry, or a URL
+This guide will help you make your first API request and understand the basic flow.
 
-## Preview locally
+---
 
-```bash
-npx @scalar/cli@latest project preview
+## What you can do with this API
+
+- Search hotels across multiple suppliers
+- Retrieve real-time rates
+- Prebook and confirm reservations
+- Cancel bookings
+- Manage agent-based pricing
+
+---
+
+## Base URL
+
+```
+https://api.gbbrates.com/v1
 ```
 
-Starts a dev server at `http://localhost:7971` with live reload.
+---
 
-## Publish
+## Step 1: Get your API key
 
-```bash
-npx @scalar/cli@latest auth login
-npx @scalar/cli@latest project publish
+All requests require authentication using a Bearer token.
+
+```
+Authorization: Bearer YOUR_API_KEY
 ```
 
-Your site will be available at `<your-slug>.apidocumentation.com`.
+---
+
+## Step 2: Search for hotels
+
+Send a POST request to search available hotels.
+
+### Example request
+
+```bash
+curl -X POST https://api.gbbrates.com/v1/hotels/search \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "destination": "Nadi",
+    "checkin": "2026-06-01",
+    "checkout": "2026-06-05",
+    "guests": 2
+  }'
+```
+
+---
+
+## Step 3: Understand the response
+
+You will receive a list of available hotels with pricing and availability.
+
+---
+
+## Step 4: Booking flow
+
+Search → Prebook → Confirm Booking → Cancel
+
+---
+
+## Next step
+
+Go to the **API Reference** section to explore all endpoints.
